@@ -22,7 +22,7 @@
 
 # Overview
 
-Export Point Clouds project in Supervisely format. It is possible to download both point clouds and annotations or only annotations.
+Export Point Clouds project in Supervisely format. It is possible to download both point clouds and annotations or only annotations. Annotations-only export skips point cloud files (empty placeholders keep the project structure) and photo context images.
 
 # How To Run 
 

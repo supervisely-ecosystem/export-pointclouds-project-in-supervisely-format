@@ -74,6 +74,7 @@ def _ann_json(cloud_id, name, labeled):
 class FakeApi:
     def __init__(self):
         self.downloaded = []
+        self.downloaded_rimages = []
         clouds = {c[0]: (ds, c) for ds, items in CLOUDS.items() for c in items}
         rimages = {}
         for items in CLOUDS.values():
@@ -100,6 +101,7 @@ class FakeApi:
             write(path, b"# .PCD v0.7\n")
 
         def download_related_image(rimage_id, path):
+            self.downloaded_rimages.append(rimage_id)
             sly.image.write(path, np.zeros((4, 4, 3), dtype=np.uint8))
 
         self.pointcloud = SimpleNamespace(

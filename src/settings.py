@@ -14,7 +14,7 @@ _FALSE = {"0", "false", "no", "off", "n", "f"}
 
 @dataclass(frozen=True)
 class Settings:
-    download_items: bool  # False: annotations (and photo context) only
+    download_items: bool  # False: annotations only, without point cloud files and photo context images
 
     @classmethod
     def from_env(cls, env: Mapping[str, str] = os.environ) -> Settings:

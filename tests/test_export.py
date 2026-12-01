@@ -71,14 +71,21 @@ def test_full_export_round_trips_with_nested_and_empty_datasets(env, tmp_path):
     }
     assert os.path.isdir(project_dir / "empty")
     assert sorted(api.downloaded) == [101, 102, 201]
+    assert sorted(api.downloaded_rimages) == [1010, 2010, 2011]
 
 
-def test_annotations_only_skips_point_cloud_files(env, tmp_path):
+def test_annotations_only_skips_point_cloud_files_and_photo_context(env, tmp_path):
     api = _run(env, items="False")
     assert api.downloaded == []
+    assert api.downloaded_rimages == []
     ((_, local, _),) = api.uploaded
+    assert not [m for m in tar_members(local) if "/related_images/" in m]
     _, items = _read_back(local, tmp_path)
-    assert len(items) == 3
+    assert {k: v[0] for k, v in items.items()} == {
+        ("lidar", "frame_000.pcd"): 1,
+        ("lidar", "frame_001.pcd"): 0,
+        ("lidar/night", CLOUDS[2][0][1]): 1,
+    }
 
 
 @pytest.mark.parametrize(

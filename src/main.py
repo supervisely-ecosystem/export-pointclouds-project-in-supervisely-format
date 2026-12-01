@@ -24,6 +24,7 @@ def export_project(api: sly.Api, project, settings: Settings, work_dir: str) -> 
         dest_dir=os.path.join(root, project.name),
         dataset_ids=None,  # every dataset, nested ones included
         download_items=settings.download_items,
+        download_related_images=settings.download_items,  # photo context is media too (can be GBs of panoramas)
         batch_size=1,
         log_progress=True,
     )
